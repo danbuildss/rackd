@@ -1,159 +1,147 @@
-# Waitlist Mini App Quickstart
+# Rackd - Social Betting for Fitness
 
-This is a demo Mini App application built using OnchainKit and the Farcaster SDK. Build a waitlist sign-up mini app for your company that can be published to the Base app and Farcaster. 
+A mobile-first social betting app for fitness challenges, built on Base. Bet on fitness challenges with friends using USDC.
 
-> [!IMPORTANT]  
-> Before interacting with this demo, please review our [disclaimer](#disclaimer) — there are **no official tokens or apps** associated with Cubey, Base, or Coinbase.
+## Features
 
-## Prerequisites
+- **Challenge Feed**: Browse and participate in fitness challenges
+- **Create Challenges**: Set up your own fitness challenges with stakes
+- **Smart Contract Integration**: All bets are secured on-chain using Base
+- **USDC Betting**: Place YES/NO bets using USDC
+- **Farcaster Frame**: Share challenges via Farcaster frames
+- **5% Platform Fee**: Transparent fee structure
 
-Before getting started, make sure you have:
+## Tech Stack
 
-* Base app account
-* A [Farcaster](https://farcaster.xyz/) account
-* [Vercel](https://vercel.com/) account for hosting the application
-* [Coinbase Developer Platform](https://portal.cdp.coinbase.com/) Client API Key
+- **Frontend**: Next.js 15, React 19, TypeScript
+- **Styling**: Tailwind CSS
+- **Blockchain**: Base Network
+- **Smart Contracts**: Solidity (Rackd.sol)
+- **Wallet Integration**: OnchainKit, wagmi, viem
+- **Deployment**: Vercel
+
+## Smart Contract
+
+**Contract Address**: `0x2c1229EfFA60545F049d904E2534F46dD72840f6` (Base)
+
+The contract handles:
+- Fund escrow for all bets
+- Admin resolution of challenges
+- 5% platform fee collection
+- Proportional payouts to winners
 
 ## Getting Started
 
-### 1. Clone this repository 
+### Prerequisites
 
+- Node.js 18+
+- Base app account
+- A [Farcaster](https://farcaster.xyz/) account
+- [Vercel](https://vercel.com/) account for hosting
+- [Coinbase Developer Platform](https://portal.cdp.coinbase.com/) Client API Key
+
+### Installation
+
+1. Clone the repository:
 ```bash
-git clone https://github.com/base/demos.git
+git clone https://github.com/danbuildss/rackd.git
+cd rackd
 ```
 
-### 2. Install dependencies:
-
+2. Install dependencies:
 ```bash
-cd demos/minikit/waitlist-mini-app-qs
 npm install
 ```
 
-### 3. Configure environment variables
+3. Configure environment variables
 
-Create a `.env.local` file and add your environment variables:
-
+Create a `.env.local` file:
 ```bash
-NEXT_PUBLIC_PROJECT_NAME="Your App Name"
-NEXT_PUBLIC_ONCHAINKIT_API_KEY=<Replace-WITH-YOUR-CDP-API-KEY>
-NEXT_PUBLIC_URL=
+NEXT_PUBLIC_PROJECT_NAME="Rackd"
+NEXT_PUBLIC_ONCHAINKIT_API_KEY=your_cdp_api_key_here
+NEXT_PUBLIC_URL=https://your-vercel-url.vercel.app
 ```
 
-### 4. Run locally:
-
+4. Run locally:
 ```bash
 npm run dev
 ```
 
-## Customization
+Open [http://localhost:3000](http://localhost:3000) to see the app.
 
-### Update Manifest Configuration
+## Project Structure
 
-The `minikit.config.ts` file configures your manifest located at `app/.well-known/farcaster.json`.
+```
+rackd/
+├── app/                    # Next.js app directory
+│   ├── api/               # API routes (Farcaster frames)
+│   ├── create/            # Create challenge page
+│   └── page.tsx           # Homepage with challenge feed
+├── components/             # React components
+│   ├── ChallengeCard.tsx  # Challenge display card
+│   ├── TransactionButton.tsx # USDC approval & betting
+│   └── WalletConnect.tsx  # Wallet connection UI
+├── contracts/              # Smart contracts
+│   └── Rackd.sol          # Main betting contract
+├── lib/                    # Utilities
+│   ├── contract-abi.ts   # Contract ABI
+│   ├── wagmi-config.ts   # Wagmi configuration
+│   └── types.ts           # TypeScript types
+└── public/                 # Static assets
+```
 
-**Skip the `accountAssociation` object for now.**
+## Design System
 
-To personalize your app, change the `name`, `subtitle`, and `description` fields and add images to your `/public` folder. Then update their URLs in the file.
+- **Background**: #09090B (Black)
+- **Primary Button**: #D2F800 (Neon Green) with Black text
+- **Font**: Inter (sans-serif)
+- **Border Radius**: xl (1rem)
+
+## Smart Contract Functions
+
+### Public Functions
+- `createChallenge()` - Create a new challenge
+- `placeBet()` - Place a YES or NO bet
+- `claimWinnings()` - Claim winnings after resolution
+- `cancelChallenge()` - Cancel and refund (creator/admin only)
+
+### Admin Functions
+- `resolveChallenge()` - Resolve challenge and collect fees
+- `withdrawFees()` - Withdraw collected fees
+- `setAdmin()` - Change admin address (owner only)
 
 ## Deployment
 
-### 1. Deploy to Vercel
+### Deploy to Vercel
 
-```bash
-vercel --prod
-```
+1. Push to GitHub (this repository)
+2. Connect to Vercel
+3. Vercel will automatically deploy
 
-You should have a URL deployed to a domain similar to: `https://your-vercel-project-name.vercel.app/`
+### Update Environment Variables in Vercel
 
-### 2. Update environment variables
-
-Add your production URL to your local `.env` file:
-
-```bash
-NEXT_PUBLIC_PROJECT_NAME="Your App Name"
-NEXT_PUBLIC_ONCHAINKIT_API_KEY=<Replace-WITH-YOUR-CDP-API-KEY>
-NEXT_PUBLIC_URL=https://your-vercel-project-name.vercel.app/
-```
-
-### 3. Upload environment variables to Vercel
-
-Add environment variables to your production environment:
-
-```bash
-vercel env add NEXT_PUBLIC_PROJECT_NAME production
-vercel env add NEXT_PUBLIC_ONCHAINKIT_API_KEY production
-vercel env add NEXT_PUBLIC_URL production
-```
+Add these in your Vercel project settings:
+- `NEXT_PUBLIC_PROJECT_NAME`
+- `NEXT_PUBLIC_ONCHAINKIT_API_KEY`
+- `NEXT_PUBLIC_URL`
 
 ## Account Association
 
-### 1. Sign Your Manifest
+The app is configured with Farcaster account association for Mini App functionality. The configuration is in `minikit.config.ts`.
 
-1. Navigate to [Farcaster Manifest tool](https://farcaster.xyz/~/developers/mini-apps/manifest)
-2. Paste your domain in the form field (ex: your-vercel-project-name.vercel.app)
-3. Click the `Generate account association` button and follow the on-screen instructions for signing with your Farcaster wallet
-4. Copy the `accountAssociation` object
+## Testing
 
-### 2. Update Configuration
-
-Update your `minikit.config.ts` file to include the `accountAssociation` object:
-
-```ts
-export const minikitConfig = {
-    accountAssociation: {
-        "header": "your-header-here",
-        "payload": "your-payload-here",
-        "signature": "your-signature-here"
-    },
-    frame: {
-        // ... rest of your frame configuration
-    },
-}
-```
-
-### 3. Deploy Updates
-
-```bash
-vercel --prod
-```
-
-## Testing and Publishing
-
-### 1. Preview Your App
-
-Go to [base.dev/preview](https://base.dev/preview) to validate your app:
-
-1. Add your app URL to view the embeds and click the launch button to verify the app launches as expected
-2. Use the "Account association" tab to verify the association credentials were created correctly
-3. Use the "Metadata" tab to see the metadata added from the manifest and identify any missing fields
-
-### 2. Publish to Base App
-
-To publish your app, create a post in the Base app with your app's URL.
+1. Connect your wallet (Coinbase Wallet recommended)
+2. Create a challenge
+3. Place bets on challenges
+4. Test the Farcaster Frame at `/api/frame`
 
 ## Learn More
 
-For detailed step-by-step instructions, see the [Create a Mini App tutorial](https://docs.base.org/docs/mini-apps/quickstart/create-new-miniapp/) in the Base documentation.
+- [Base Documentation](https://docs.base.org)
+- [OnchainKit Documentation](https://onchainkit.xyz)
+- [Farcaster Mini Apps](https://miniapps.farcaster.xyz)
 
+## License
 
----
-
-## Disclaimer  
-
-This project is a **demo application** created by the **Base / Coinbase Developer Relations team** for **educational and demonstration purposes only**.  
-
-**There is no token, cryptocurrency, or investment product associated with Cubey, Base, or Coinbase.**  
-
-Any social media pages, tokens, or applications claiming to be affiliated with, endorsed by, or officially connected to Cubey, Base, or Coinbase are **unauthorized and fraudulent**.  
-
-We do **not** endorse or support any third-party tokens, apps, or projects using the Cubey name or branding.  
-
-> [!WARNING]
-> Do **not** purchase, trade, or interact with any tokens or applications claiming affiliation with Coinbase, Base, or Cubey.  
-> Coinbase and Base will never issue a token or ask you to connect your wallet for this demo.  
-
-For official Base developer resources, please visit:  
-- [https://base.org](https://base.org)  
-- [https://docs.base.org](https://docs.base.org)  
-
----
+MIT
