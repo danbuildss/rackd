@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useWriteContract, useWaitForTransactionReceipt, useReadContract, useAccount } from "wagmi";
-import { parseUnits, formatUnits } from "viem";
+import { parseUnits } from "viem";
 import { RACKD_ABI, RACKD_CONTRACT_ADDRESS } from "@/lib/contract-abi";
-import { USDC_ABI, USDC_ADDRESSES } from "@/lib/usdc-abi";
+import { USDC_ABI } from "@/lib/usdc-abi";
+import { USDC_ADDRESSES } from "@/lib/contract-abi";
 
 interface TransactionButtonProps {
   challengeId: number;
@@ -46,13 +47,16 @@ export function TransactionButton({
     error: approveError,
   } = useWriteContract();
 
-  const { isLoading: isWaitingForApproval } = useWaitForTransactionReceipt({
+  const { isLoading: isWaitingForApproval, isSuccess: isApprovalSuccess } = useWaitForTransactionReceipt({
     hash: approveHash,
-    onSuccess: () => {
+  });
+
+  useEffect(() => {
+    if (isApprovalSuccess) {
       setStep("bet");
       refetchAllowance();
-    },
-  });
+    }
+  }, [isApprovalSuccess, refetchAllowance]);
 
   // Place bet
   const {
@@ -62,15 +66,20 @@ export function TransactionButton({
     error: betError,
   } = useWriteContract();
 
-  const { isLoading: isWaitingForBet } = useWaitForTransactionReceipt({
+  const { isLoading: isWaitingForBet, isSuccess: isBetSuccess } = useWaitForTransactionReceipt({
     hash: betHash,
-    onSuccess: () => {
-      setStep("complete");
-      onSuccess?.();
-    },
   });
 
-  const needsApproval = allowance !== undefined && allowance < amountInWei;
+  useEffect(() => {
+    if (isBetSuccess) {
+      setStep("complete");
+      onSuccess?.();
+    }
+  }, [isBetSuccess, onSuccess]);
+
+  // Ensure allowance is treated as BigInt for comparison
+  // allowance from useReadContract returns bigint | undefined, so we need to handle it properly
+  const needsApproval = allowance != null && typeof allowance === 'bigint' && allowance < amountInWei;
   const isProcessing = isApproving || isWaitingForApproval || isBetting || isWaitingForBet;
 
   const handleClick = async () => {

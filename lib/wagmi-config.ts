@@ -1,16 +1,12 @@
 import { createConfig, http } from "wagmi";
 import { base } from "wagmi/chains";
-import { coinbaseWallet } from "@wagmi/connectors";
 
 // Wagmi configuration with real contract
+// For Farcaster Mini Apps, wallet connection is handled by OnchainKitProvider
+// which automatically configures the necessary connectors
 export const config = createConfig({
   chains: [base],
-  connectors: [
-    coinbaseWallet({
-      appName: "Rackd",
-      preference: "smartWalletOnly",
-    }),
-  ],
+  connectors: [],
   transports: {
     [base.id]: http(),
   },

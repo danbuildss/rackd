@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useWriteContract, useWaitForTransactionReceipt } from "wagmi";
 import { parseUnits } from "viem";
@@ -22,10 +22,13 @@ export default function CreatePage() {
 
   const { isLoading: isWaiting, isSuccess } = useWaitForTransactionReceipt({
     hash,
-    onSuccess: () => {
-      router.push("/");
-    },
   });
+
+  useEffect(() => {
+    if (isSuccess) {
+      router.push("/");
+    }
+  }, [isSuccess, router]);
 
   const loading = isCreating || isWaiting;
 

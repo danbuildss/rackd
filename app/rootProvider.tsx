@@ -2,7 +2,6 @@
 import { ReactNode } from "react";
 import { base } from "wagmi/chains";
 import { OnchainKitProvider } from "@coinbase/onchainkit";
-import "@coinbase/onchainkit/styles.css";
 import { Providers } from "./providers";
 
 export function RootProvider({ children }: { children: ReactNode }) {

@@ -1,5 +1,41 @@
-import { FrameRequest, getFrameHtmlResponse } from "@coinbase/onchainkit/frame";
 import { NextRequest, NextResponse } from "next/server";
+
+// Frame types and utilities
+interface FrameRequest {
+  untrustedData?: {
+    buttonIndex?: number;
+    fid?: number;
+    url?: string;
+  };
+}
+
+function getFrameHtmlResponse(options: {
+  buttons: Array<{ label: string; action: string }>;
+  image: { src: string; aspectRatio: string };
+  postUrl: string;
+}): string {
+  const buttonsHtml = options.buttons
+    .map(
+      (btn, idx) =>
+        `<meta property="fc:frame:button:${idx + 1}" content="${btn.label}" />`
+    )
+    .join("\n    ");
+
+  return `<!DOCTYPE html>
+<html>
+  <head>
+    <meta property="fc:frame" content="vNext" />
+    <meta property="fc:frame:image" content="${options.image.src}" />
+    <meta property="fc:frame:image:aspect_ratio" content="${options.image.aspectRatio}" />
+    ${buttonsHtml}
+    <meta property="fc:frame:post_url" content="${options.postUrl}" />
+    <title>Rackd Challenge</title>
+  </head>
+  <body>
+    <h1>Rackd Challenge</h1>
+  </body>
+</html>`;
+}
 
 export async function POST(req: NextRequest): Promise<NextResponse> {
   const body: FrameRequest = await req.json();
@@ -8,8 +44,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
   const url = new URL(req.url);
   const challengeId = url.searchParams.get("id") || "1";
 
-  // Mock challenge data
-  const challenge = {
+  // Mock challenge data (unused for now, but kept for future use)
+  const _challenge = {
     id: challengeId,
     title: "Bench 225 lbs",
     stakeAmount: 50,
@@ -81,8 +117,8 @@ export async function GET(req: NextRequest): Promise<NextResponse> {
   const url = new URL(req.url);
   const challengeId = url.searchParams.get("id") || "1";
 
-  // Mock challenge data
-  const challenge = {
+  // Mock challenge data (unused for now, but kept for future use)
+  const _challenge = {
     id: challengeId,
     title: "Bench 225 lbs",
     stakeAmount: 50,

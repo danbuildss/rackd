@@ -3,6 +3,7 @@
 import { Challenge } from "@/lib/types";
 import { format } from "date-fns";
 import Image from "next/image";
+import { TransactionButton } from "./TransactionButton";
 
 interface ChallengeCardProps {
   challenge: Challenge;
