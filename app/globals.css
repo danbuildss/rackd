@@ -2,15 +2,9 @@
 @tailwind components;
 @tailwind utilities;
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
-
-:root {
-  --font-inter: 'Inter', sans-serif;
-}
-
 body {
   background-color: #09090B;
   color: #ffffff;
-  font-family: var(--font-inter);
+  font-family: var(--font-inter), "Inter", sans-serif;
 }
 

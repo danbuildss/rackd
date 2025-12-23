@@ -13,7 +13,7 @@ const config: Config = {
         primary: "#D2F800",
       },
       fontFamily: {
-        sans: ["var(--font-inter)", "sans-serif"],
+        sans: ["var(--font-inter)", "Inter", "sans-serif"],
       },
       borderRadius: {
         xl: "1rem",
