@@ -5,7 +5,6 @@ import { useRouter } from "next/navigation";
 import { useWriteContract, useWaitForTransactionReceipt } from "wagmi";
 import { parseUnits } from "viem";
 import { RACKD_ABI, RACKD_CONTRACT_ADDRESS } from "@/lib/contract-abi";
-import Link from "next/link";
 
 export default function CreatePage() {
   const router = useRouter();
@@ -59,14 +58,9 @@ export default function CreatePage() {
     <main className="min-h-screen p-4">
       <div className="max-w-md mx-auto">
         {/* Header */}
-        <div className="flex items-center gap-4 mb-8">
-          <Link
-            href="/"
-            className="text-gray-400 hover:text-white transition-colors"
-          >
-            ← Back
-          </Link>
+        <div className="mb-8">
           <h1 className="text-3xl font-bold">Create Challenge</h1>
+          <p className="text-gray-400 mt-2">Set up a new fitness challenge</p>
         </div>
 
         {/* Form */}
